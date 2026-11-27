@@ -5,6 +5,7 @@ import { spawnPixelBurst } from '../utils/fx';
 import { useLanguage } from '../context/LanguageContext';
 import { getBilingualSkillItems, TRANSLATIONS } from '../utils/translations';
 import { ChibiDiary } from './ChibiDiary';
+import { SkillTree } from './SkillTree';
 
 export const SkillInventory: React.FC = () => {
   const { language, isVi } = useLanguage();
@@ -12,6 +13,7 @@ export const SkillInventory: React.FC = () => {
   const skillItems = getBilingualSkillItems(isVi);
   const [selectedSkillId, setSelectedSkillId] = useState<string>(skillItems[0].id);
   const [flippedId, setFlippedId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'grid' | 'tree'>('grid');
 
   const selectedSkill = skillItems.find((s) => s.id === selectedSkillId) || skillItems[0];
 
@@ -40,11 +42,32 @@ export const SkillInventory: React.FC = () => {
             {t.sectionTitle}
           </h2>
         </div>
-        <span className="font-['Space_Mono'] text-xs bg-[#f6c833] text-[#120a21] font-bold px-3 py-1 border-[2px] border-black shadow-[2px_2px_0px_#0a0514]">
-          {t.slotsInUse}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-['Space_Mono'] text-xs bg-[#f6c833] text-[#120a21] font-bold px-3 py-1 border-[2px] border-black shadow-[2px_2px_0px_#0a0514]">
+            {t.slotsInUse}
+          </span>
+          {/* View toggle */}
+          <button
+            onClick={() => setViewMode(v => v === 'grid' ? 'tree' : 'grid')}
+            className="font-['Space_Mono'] text-xs border-[2px] border-[#5a3696] text-[#c0a8e0] px-2 py-1 hover:border-[#45b7d1] hover:text-[#45b7d1] transition-colors shadow-[2px_2px_0_#0a0514]"
+            title={viewMode === 'grid' ? (isVi ? 'Xem dạng cây' : 'Tree view') : (isVi ? 'Xem dạng lưới' : 'Grid view')}
+          >
+            {viewMode === 'grid' ? '🌳' : '🎒'}
+          </button>
+        </div>
       </div>
 
+      {/* Skill Tree view */}
+      {viewMode === 'tree' && (
+        <div className="bg-[#1f1730]/95 border-[3px] border-[#5a3696] p-4 pixel-box-md">
+          <div className="text-[10px] text-[#7c5cbf] font-['Space_Mono'] text-center mb-3">
+            {isVi ? '🌳 SKILL TREE — click vào node để xem chi tiết' : '🌳 SKILL TREE — click a node to see details'}
+          </div>
+          <SkillTree />
+        </div>
+      )}
+
+      <div className={viewMode === 'tree' ? 'hidden' : ''}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Backpack Grid */}
         <div className="lg:col-span-7 bg-[#1f1730]/95 border-[3px] border-[#5a3696] p-5 pixel-box-md">
@@ -152,6 +175,7 @@ export const SkillInventory: React.FC = () => {
           </div>
         </div>
       </div>
+      </div>{/* end grid/tree conditional wrapper */}
     </section>
   );
 };

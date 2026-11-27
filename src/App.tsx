@@ -22,6 +22,8 @@ import { spawnPixelBurst } from './utils/fx';
 import { initCursorTrail, destroyCursorTrail } from './utils/cursorTrail';
 import { SaveFileModal, ScrollXPBar, useSaveFile } from './components/LiveFeatures';
 import { SecretRoom } from './components/SecretRoom';
+import { ChibiScroll } from './components/ChibiScroll';
+import { BattleIntro } from './components/BattleIntro';
 import { SectionTab } from './types';
 
 // Achievement messages per section
@@ -41,6 +43,15 @@ function MainAppContent() {
   const journey = useVisitorJourney(activeSection);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const { isVi } = useLanguage();
+
+  // Battle intro — show once per session
+  const [battleDone, setBattleDone] = useState(() => {
+    try { return !!sessionStorage.getItem('mw_battle_seen'); } catch { return false; }
+  });
+  const handleBattleComplete = () => {
+    try { sessionStorage.setItem('mw_battle_seen', '1'); } catch {}
+    setBattleDone(true);
+  };
 
   // Achievement toast state
   const [toast, setToast] = useState<{ title: string; msg: string; key: number } | null>(null);
@@ -135,6 +146,12 @@ function MainAppContent() {
 
       {/* Secret Room — hidden pixel trigger */}
       <SecretRoom />
+
+      {/* Chibi scroll companion — follows scroll, says hi at each section */}
+      <ChibiScroll />
+
+      {/* Battle intro — shows once per session before content */}
+      {!battleDone && <BattleIntro onComplete={handleBattleComplete} />}
 
       {/* Full-Page Pixel Cosmic Space Background */}
       <div
