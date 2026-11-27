@@ -39,7 +39,9 @@ function getCurrentMood(): MoodEntry {
   return MOODS.find(m => h >= m.range[0] && h < m.range[1]) ?? MOODS[7];
 }
 
-export function MoodClock() {
+interface MoodClockProps { compact?: boolean; }
+
+export function MoodClock({ compact = false }: MoodClockProps) {
   const { isVi } = useLanguage();
   const [mood, setMood] = useState<MoodEntry>(getCurrentMood);
   const [blink, setBlink] = useState(false);
@@ -52,10 +54,22 @@ export function MoodClock() {
         setTimeout(() => { setMood(next); setBlink(false); }, 300);
       }
     };
-    // update every minute
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, [mood]);
+
+  if (compact) {
+    return (
+      <div
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 border font-['Space_Mono'] text-[10px] font-bold transition-all duration-300 cursor-default ${blink ? 'opacity-0' : 'opacity-100'}`}
+        style={{ borderColor: `${mood.color}60`, color: mood.color, background: `${mood.color}12` }}
+        title={isVi ? mood.vi : mood.en}
+      >
+        <span style={{ animationDuration: '2s' }} className="animate-pulse">{mood.icon}</span>
+        <span className="truncate max-w-[140px] xl:max-w-[200px]">{isVi ? mood.vi : mood.en}</span>
+      </div>
+    );
+  }
 
   return (
     <div

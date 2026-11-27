@@ -3,6 +3,7 @@ import { spawnPixelBurst } from '../utils/fx';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../utils/translations';
+import { MoodClock } from './LiveFeatures';
 
 import { SectionTab } from '../types';
 
@@ -48,6 +49,11 @@ export const TopNav: React.FC<TopNavProps> = ({ onOpenContact, activeSection = '
             MY WORLD
           </span>
         </button>
+
+        {/* Live Mood — desktop only, compact pill */}
+        <div className="hidden lg:block">
+          <MoodClock compact />
+        </div>
 
         {/* Desktop Nav Links */}
         <nav className="hidden md:flex items-center gap-4 lg:gap-6">

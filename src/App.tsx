@@ -20,7 +20,7 @@ import { COSMIC_BG_URL } from './data/portfolioData';
 import { playRetroBeep } from './utils/audioSynth';
 import { spawnPixelBurst } from './utils/fx';
 import { initCursorTrail, destroyCursorTrail } from './utils/cursorTrail';
-import { MoodClock, SaveFileModal, DailyQuest, ScrollXPBar, useSaveFile } from './components/LiveFeatures';
+import { SaveFileModal, ScrollXPBar, useSaveFile } from './components/LiveFeatures';
 import { SectionTab } from './types';
 
 // Achievement messages per section
@@ -189,28 +189,6 @@ function MainAppContent() {
               onOpenContact={handleOpenContact}
               onNavigateSection={handleSelectSection}
             />
-
-            {/* Live Mood + Daily Quest row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Mood Clock */}
-              <div className="bg-[#191127]/90 border-[2px] border-[#5a3696] p-4 pixel-box-sm">
-                <div className="text-[9px] text-[#a798c4] font-bold tracking-widest mb-2 font-['Space_Mono']">
-                  🕐 {isVi ? 'TRẠNG THÁI THỜI GIAN THỰC' : 'REAL-TIME STATUS'}
-                  {saveFile.visitorName && (
-                    <span className="ml-2 text-[#f6c833]">
-                      — {isVi ? `HEY ${saveFile.visitorName.toUpperCase()}!` : `HEY ${saveFile.visitorName.toUpperCase()}!`}
-                    </span>
-                  )}
-                </div>
-                <MoodClock />
-                <div className="text-[9px] text-[#5a3696] mt-2 font-['Space_Mono']">
-                  {isVi ? '* cập nhật theo giờ Việt Nam' : '* updates by the hour (Vietnam time)'}
-                </div>
-              </div>
-
-              {/* Daily Quest */}
-              <DailyQuest />
-            </div>
 
             <BlockBlastGame />
 
