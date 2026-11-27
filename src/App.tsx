@@ -19,6 +19,8 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { COSMIC_BG_URL } from './data/portfolioData';
 import { playRetroBeep } from './utils/audioSynth';
 import { spawnPixelBurst } from './utils/fx';
+import { initCursorTrail, destroyCursorTrail } from './utils/cursorTrail';
+import { MoodClock, SaveFileModal, DailyQuest, ScrollXPBar, useSaveFile } from './components/LiveFeatures';
 import { SectionTab } from './types';
 
 // Achievement messages per section
@@ -46,6 +48,15 @@ function MainAppContent() {
   // Konami Code state
   const [konamiUnlocked, setKonamiUnlocked] = useState(false);
   const konamiProgress = useRef<string[]>([]);
+
+  // Save file (visitor name)
+  const saveFile = useSaveFile();
+
+  // Cursor trail — desktop only
+  useEffect(() => {
+    initCursorTrail();
+    return () => destroyCursorTrail();
+  }, []);
 
   // Konami Code listener
   useEffect(() => {
@@ -115,6 +126,12 @@ function MainAppContent() {
 
   return (
     <div className="desktop-shell crt-scanlines text-[#eaddff] font-['Space_Mono'] antialiased min-h-screen flex flex-col relative overflow-x-hidden bg-[#0b0717]">
+      {/* Scroll EXP Bar — always visible at top */}
+      <ScrollXPBar />
+
+      {/* Save File Modal — first visit or returning */}
+      <SaveFileModal {...saveFile} />
+
       {/* Full-Page Pixel Cosmic Space Background */}
       <div
         className="fixed inset-0 w-full h-full bg-cover bg-center opacity-45 pointer-events-none z-0 pixelated-render"
@@ -172,6 +189,28 @@ function MainAppContent() {
               onOpenContact={handleOpenContact}
               onNavigateSection={handleSelectSection}
             />
+
+            {/* Live Mood + Daily Quest row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Mood Clock */}
+              <div className="bg-[#191127]/90 border-[2px] border-[#5a3696] p-4 pixel-box-sm">
+                <div className="text-[9px] text-[#a798c4] font-bold tracking-widest mb-2 font-['Space_Mono']">
+                  🕐 {isVi ? 'TRẠNG THÁI THỜI GIAN THỰC' : 'REAL-TIME STATUS'}
+                  {saveFile.visitorName && (
+                    <span className="ml-2 text-[#f6c833]">
+                      — {isVi ? `HEY ${saveFile.visitorName.toUpperCase()}!` : `HEY ${saveFile.visitorName.toUpperCase()}!`}
+                    </span>
+                  )}
+                </div>
+                <MoodClock />
+                <div className="text-[9px] text-[#5a3696] mt-2 font-['Space_Mono']">
+                  {isVi ? '* cập nhật theo giờ Việt Nam' : '* updates by the hour (Vietnam time)'}
+                </div>
+              </div>
+
+              {/* Daily Quest */}
+              <DailyQuest />
+            </div>
 
             <BlockBlastGame />
 
