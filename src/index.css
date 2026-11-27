@@ -5,6 +5,8 @@
     background-color: #0b0717;
     color: #eaddff;
     font-family: 'Space Mono', monospace;
+    /* Fix for mobile browser with dynamic toolbar */
+    min-height: 100dvh;
   }
 
   html, body, body * {
@@ -362,4 +364,446 @@
 @media(max-width:767px){.block-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.block-info h2{font-size:21px;margin:4px 0 7px}.block-info p{font-size:11px}.block-info{display:grid;grid-template-columns:1fr auto;column-gap:10px}.block-info>p,.block-info>h2{grid-column:1/-1}.block-scores{margin:8px 0 0;gap:5px}.block-scores>span{padding:5px 7px;font-size:9px}.block-scores strong{font-size:18px}.block-restart{align-self:center;margin-top:8px;min-height:38px;padding:6px 10px;font-size:10px}.block-info .block-tip{margin-top:8px;font-size:9px}.block-info .block-status{margin-top:4px;min-height:0;font-size:10px}.block-info .block-credit{margin-top:5px;font-size:8px}.block-titlebar{padding:7px 10px;font-size:9px}.block-play-area{max-width:320px}.block-piece{min-height:76px}.block-board{gap:3px;padding:5px}}
 @media(prefers-reduced-motion:reduce){.block-cell.cleared{animation:none;background:#f6c833}}
 
+/* =====================================================
+   MOBILE IMPROVEMENTS
+   ===================================================== */
 
+/* Fix background-attachment: fixed on iOS (causes blank/frozen bg) */
+@media (max-width: 767px) {
+  .bg-fixed-mobile-fix {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Larger touch targets for block cells on mobile */
+@media (max-width: 480px) {
+  .block-board {
+    gap: 2px;
+    padding: 4px;
+  }
+  .block-cell {
+    /* Minimum 36px touch target on small phones */
+    min-width: 0;
+  }
+  .block-piece {
+    min-height: 68px;
+  }
+  .block-play-area {
+    max-width: 100%;
+  }
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+  .desktop-shell {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  footer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Improve tap highlight on mobile */
+@media (hover: none) {
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: rgba(246, 200, 51, 0.15);
+  }
+  /* Increase touch targets for nav tabs */
+  .desktop-mobile-tabs button {
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+  }
+  /* Prevent zoom on input focus */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* Konami Code unlock overlay */
+@keyframes konamiReveal {
+  0% { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+  60% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.konami-overlay {
+  animation: konamiReveal 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Achievement toast */
+@keyframes achievementSlide {
+  0% { transform: translateX(120%); opacity: 0; }
+  15% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+.achievement-toast {
+  animation: achievementSlide 3.5s ease forwards;
+  position: fixed;
+  bottom: 24px;
+  right: 16px;
+  z-index: 9999;
+  background: #1f1730;
+  border: 2px solid #f6c833;
+  box-shadow: 4px 4px 0px #0a0514;
+  padding: 10px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #f6c833;
+  max-width: 260px;
+  pointer-events: none;
+}
+.achievement-toast .toast-title {
+  font-size: 9px;
+  color: #26c281;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #45b7d1;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
+
+
+/* =====================================================
+   MOBILE UX OVERHAUL v2 — cleaner, less cluttered
+   ===================================================== */
+
+/* ── 1. MOBILE NAV: compact topbar, icon+label tabs ── */
+@media (max-width: 767px) {
+  /* Topbar: tighter height */
+  .desktop-topbar > div {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  /* Logo text smaller */
+  .desktop-topbar .text-lg {
+    font-size: 14px !important;
+  }
+
+  /* Language & viewer buttons smaller */
+  .desktop-topbar .h-8 {
+    height: 32px !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    font-size: 10px !important;
+  }
+
+  /* Mobile tab strip: icon-based with label below */
+  .desktop-mobile-tabs {
+    gap: 0 !important;
+    padding: 0 !important;
+    background: #140c24 !important;
+    border-top: 2px solid #3d2560 !important;
+  }
+
+  .desktop-mobile-tabs button {
+    flex: 1 !important;
+    min-height: 48px !important;
+    padding: 4px 2px !important;
+    font-size: 8px !important;
+    border-right: 1px solid #3d2560;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+    border-radius: 0 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .desktop-mobile-tabs button:last-child {
+    border-right: none;
+  }
+
+  /* Active tab highlight */
+  .desktop-mobile-tabs button[class*="bg-[#5a3696]"] {
+    background: linear-gradient(180deg, #3d2560 0%, #5a3696 100%) !important;
+    border-bottom: 3px solid #f6c833 !important;
+  }
+
+  /* ── 2. HERO: image smaller, layout vertical, less padding ── */
+  .profile-window {
+    padding: 8px !important;
+    border-width: 2px !important;
+  }
+
+  .profile-titlebar {
+    display: none !important; /* Hide titlebar ribbon on mobile to save space */
+  }
+
+  .profile-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .profile-sidebar {
+    flex: 0 0 100px !important;
+    max-width: 100px !important;
+  }
+
+  .profile-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    padding: 3px !important;
+    border-width: 2px !important;
+    box-shadow: 3px 3px 0 #0a0514 !important;
+  }
+
+  /* LV badge on avatar */
+  .profile-sidebar > .group > div:first-child {
+    font-size: 7px !important;
+    padding: 1px 4px !important;
+    top: -6px !important;
+    right: -4px !important;
+  }
+
+  /* Status bar under avatar */
+  .profile-avatar > div:last-child {
+    font-size: 5px !important;
+    padding: 1px 2px !important;
+  }
+
+  /* Hide avatar control buttons on mobile */
+  .profile-sidebar > div:not(.group):not([class*="MiniDiary"]) {
+    display: none !important;
+  }
+
+  /* Stage badge */
+  .profile-stage {
+    padding: 4px 8px !important;
+    font-size: 9px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* ── 3. MAIN PROFILE CONTENT: compact stats ── */
+  .profile-main {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Name heading */
+  .profile-main h1,
+  .profile-main h2 {
+    font-size: 15px !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* Title/subtitle */
+  .profile-main .text-xs {
+    font-size: 9px !important;
+  }
+
+  /* Stat bars: more compact */
+  .stat-row {
+    gap: 3px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .stat-label {
+    font-size: 8px !important;
+    min-width: 60px !important;
+  }
+
+  .stat-bar-bg {
+    height: 10px !important;
+  }
+
+  .stat-value {
+    font-size: 8px !important;
+  }
+
+  /* ── 4. HUB CARDS: 2×2 grid with compact padding ── */
+  .desktop-hub {
+    padding: 10px !important;
+    border-width: 2px !important;
+    border-radius: 0 !important;
+  }
+
+  .desktop-hub > div:first-child {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .desktop-hub > div:first-child h3 {
+    font-size: 11px !important;
+  }
+
+  .desktop-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .desktop-hub-grid > div {
+    padding: 8px !important;
+    border-width: 1px !important;
+  }
+
+  .desktop-hub-grid h4 {
+    font-size: 11px !important;
+    margin-top: 4px !important;
+  }
+
+  .desktop-hub-grid p {
+    font-size: 9px !important;
+    line-height: 1.4 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .desktop-hub-grid button {
+    font-size: 9px !important;
+    min-height: 32px !important;
+    padding: 5px 4px !important;
+    margin-top: 6px !important;
+  }
+
+  /* ── 5. BACK-TO-HOME bar: more compact ── */
+  .mb-6.flex.items-center.justify-between {
+    padding: 8px 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* ── 6. OVERVIEW spacing tighter ── */
+  .overview-windows {
+    gap: 10px !important;
+  }
+
+  /* ── 7. Main content: smaller padding ── */
+  .desktop-workspace {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-top: 10px !important;
+    padding-bottom: 80px !important; /* room for mobile browser bottom bar */
+  }
+
+  /* ── 8. Mobile desktop label (SUNNY'S DESKTOP) hide or shrink ── */
+  .mobile-desktop-label {
+    font-size: 8px !important;
+    padding: 3px 6px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* ── 9. Very small phones (< 380px) ── */
+@media (max-width: 379px) {
+  .desktop-mobile-tabs button {
+    font-size: 7px !important;
+    min-height: 44px !important;
+  }
+
+  .profile-sidebar {
+    flex: 0 0 80px !important;
+    max-width: 80px !important;
+  }
+
+  .profile-avatar {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .desktop-hub-grid h4 {
+    font-size: 10px !important;
+  }
+
+  .desktop-hub-grid p {
+    display: none !important; /* hide description on tiny screens */
+  }
+}
+
+/* ── 10. Bottom safe area fix ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  @media (max-width: 767px) {
+    .desktop-workspace {
+      padding-bottom: max(80px, calc(env(safe-area-inset-bottom) + 70px)) !important;
+    }
+  }
+}
+
+/* ── 11. Hero profile-main mobile tweaks ── */
+@media (max-width: 767px) {
+  /* Name heading */
+  .profile-main h1 {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    margin-top: 0 !important;
+  }
+
+  .profile-main > div:first-child > div:first-child {
+    font-size: 9px !important;
+    gap: 4px !important;
+    margin-bottom: 2px !important;
+  }
+
+  /* Stat bars block: compact */
+  .profile-stats {
+    padding: 8px !important;
+    border-width: 2px !important;
+    gap: 6px !important;
+  }
+
+  .profile-stats .h-4 {
+    height: 10px !important;
+    border-width: 1px !important;
+  }
+
+  .profile-stats .text-xs {
+    font-size: 8px !important;
+  }
+
+  /* Hide the warp-to-section shortcuts on mobile — bottom nav already does this */
+  .profile-shortcuts {
+    display: none !important;
+  }
+
+  /* Contact button: smaller on mobile */
+  #heroContactBtn {
+    padding: 8px 14px !important;
+    font-size: 10px !important;
+    gap: 5px !important;
+  }
+
+  /* space-y-6 spacing in profile-main tighter */
+  .profile-main.lg\:col-span-7 {
+    --tw-space-y-reverse: 0 !important;
+  }
+
+  .profile-main > .space-y-6 > * + * {
+    margin-top: 10px !important;
+  }
+
+  /* Stage badge: inline on mobile */
+  .profile-stage {
+    padding: 3px 8px !important;
+    border-width: 1px !important;
+    font-size: 8px !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* profile-main space-y */
+  .profile-main {
+    gap: 8px !important;
+    space-y: 8px !important;
+  }
+}

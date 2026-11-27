@@ -1,4 +1,30 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+
+// Hook: typing effect
+function useTypingEffect(text: string, speed = 18) {
+  const [displayed, setDisplayed] = useState('');
+  const [done, setDone] = useState(false);
+  const reset = useCallback(() => {
+    setDisplayed('');
+    setDone(false);
+  }, []);
+  useEffect(() => {
+    setDisplayed('');
+    setDone(false);
+    if (!text) return;
+    let i = 0;
+    const timer = window.setInterval(() => {
+      i++;
+      setDisplayed(text.slice(0, i));
+      if (i >= text.length) {
+        window.clearInterval(timer);
+        setDone(true);
+      }
+    }, speed);
+    return () => window.clearInterval(timer);
+  }, [text, speed]);
+  return { displayed, done, reset };
+}
 import { AVATAR_URL } from '../data/portfolioData';
 import { spawnPixelBurst } from '../utils/fx';
 import { MiniDiary } from './MiniDiary';
@@ -62,6 +88,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onNavig
   }, []);
 
   const [isAvatarDragOver, setIsAvatarDragOver] = useState(false);
+
+  // Typing effect for bio (desktop)
+  const { displayed: typedBio, done: typingDone } = useTypingEffect(t.bio ?? '', 14);
 
   const processAvatarFile = async (file: File) => {
     if (!isAdmin) {
@@ -428,11 +457,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onNavig
               <h1 className="text-2xl md:text-3xl font-['Space_Grotesk'] text-[#f6c833] arcade-title-shadow mt-1 font-extrabold">
                 {t.welcomeTitle}
               </h1>
-              <p className="hidden md:block font-['Space_Mono'] text-sm text-[#f3eeff] mt-2 leading-relaxed">{t.bio}</p>
-              <details className="profile-intro md:hidden mt-2">
-                <summary>{isVi ? 'Đọc giới thiệu' : 'About me'} <span aria-hidden="true">＋</span></summary>
-                <p>{t.bio}</p>
-              </details>
+              <p className="hidden md:block font-['Space_Mono'] text-sm text-[#f3eeff] mt-2 leading-relaxed">
+                {typedBio}
+                {!typingDone && <span className="typing-cursor" aria-hidden="true" />}
+              </p>
+              {/* Mobile: show short bio directly (no typing effect to keep it clean) */}
+              <p className="md:hidden font-['Space_Mono'] text-[10px] text-[#b8aad4] mt-1.5 leading-relaxed line-clamp-3">
+                {t.bio}
+              </p>
             </div>
 
             {/* RPG Stat Bars */}

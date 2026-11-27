@@ -225,74 +225,39 @@ export const TopNav: React.FC<TopNavProps> = ({ onOpenContact, activeSection = '
         </div>
       </div>
 
-      {/* Mobile Screen Horizontal Tab Strip */}
-      <div className="desktop-mobile-tabs md:hidden flex items-center gap-1.5 overflow-x-auto px-3 py-1.5 bg-[#140c24] border-t border-[#5a3696]/70 no-scrollbar">
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('overview')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'overview'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#d1c5ad] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.home}
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('skills')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'skills'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#d1c5ad] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.skills}
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('questbook')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'questbook'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#d1c5ad] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.questbook}
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('hobbies')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'hobbies'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#d1c5ad] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.hobbies}
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('polaroid')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'polaroid'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#d1c5ad] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.polaroid || (isVi ? 'BẢNG GHIM' : 'PINBOARD')}
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectSection?.('contact')}
-          className={`font-['Space_Mono'] text-[11px] whitespace-nowrap px-2.5 py-1 uppercase font-bold cursor-pointer transition-all ${
-            activeSection === 'contact'
-              ? 'bg-[#5a3696] text-[#f6c833] border border-[#f6c833]'
-              : 'text-[#45b7d1] hover:text-[#f6c833]'
-          }`}
-        >
-          {t.contact}
-        </button>
+      {/* Mobile Bottom Nav Bar — icon + label, full-width, 6 tabs */}
+      <div className="desktop-mobile-tabs md:hidden flex items-stretch bg-[#140c24] border-t-2 border-[#3d2560] no-scrollbar overflow-hidden">
+        {([
+          { id: 'overview',   icon: 'home',           labelVi: 'HOME',    labelEn: 'HOME' },
+          { id: 'skills',     icon: 'inventory_2',    labelVi: 'KỸ NĂNG', labelEn: 'SKILLS' },
+          { id: 'questbook',  icon: 'auto_stories',   labelVi: 'QUEST',   labelEn: 'QUEST' },
+          { id: 'hobbies',    icon: 'headphones',     labelVi: 'CHILL',   labelEn: 'CHILL' },
+          { id: 'polaroid',   icon: 'photo_camera',   labelVi: 'ẢNH',     labelEn: 'PHOTO' },
+          { id: 'contact',    icon: 'mail',           labelVi: 'LIÊN HỆ', labelEn: 'CONTACT' },
+        ] as const).map(({ id, icon, labelVi, labelEn }) => {
+          const isActive = activeSection === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onSelectSection?.(id as SectionTab)}
+              className={`font-['Space_Mono'] uppercase font-bold cursor-pointer transition-all flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 relative ${
+                isActive
+                  ? 'text-[#f6c833] bg-gradient-to-b from-[#3d2560] to-[#5a3696] border-b-[3px] border-[#f6c833]'
+                  : id === 'contact' ? 'text-[#45b7d1]' : 'text-[#a798c4]'
+              }`}
+              style={{ borderRight: '1px solid #3d2560' }}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: 18, lineHeight: 1 }}>{icon}</span>
+              <span style={{ fontSize: 7, letterSpacing: '0.03em', lineHeight: 1.2 }}>
+                {isVi ? labelVi : labelEn}
+              </span>
+              {isActive && (
+                <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#f6c833]" />
+              )}
+            </button>
+          );
+        })}
       </div>
     </header>
   );

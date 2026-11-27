@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { VisitorJourney, HiddenStar, useVisitorJourney } from './components/VisitorJourney';
 import { BlockBlastGame } from './components/BlockBlastGame';
 import { FloatingChibi } from './components/FloatingChibi';
@@ -21,11 +21,48 @@ import { playRetroBeep } from './utils/audioSynth';
 import { spawnPixelBurst } from './utils/fx';
 import { SectionTab } from './types';
 
+// Achievement messages per section
+const SECTION_ACHIEVEMENTS: Record<string, [string, string]> = {
+  skills:     ['🎒 KHO KỸ NĂNG MỞ KHÓA!', 'Bạn đã khám phá bộ kỹ năng của Phương Anh'],
+  questbook:  ['📜 NHIỆM VỤ ĐÃ XEM!',     'Nhật ký chiến công đã được mở'],
+  hobbies:    ['🎧 GÓC THƯ GIÃN ĐÃ VÀO!', 'Chào mừng đến không gian lofi chill'],
+  polaroid:   ['📸 KỶ NIỆM ĐÃ HIỆN RA!',  'Những khoảnh khắc đáng nhớ chờ bạn'],
+  contact:    ['✉️ CỔNG LIÊN HỆ MỞ!',     'Hãy để lại lời nhắn cho Phương Anh nhé'],
+};
+
+// Konami Code sequence
+const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+
 function MainAppContent() {
   const [activeSection, setActiveSection] = useState<SectionTab>('overview');
   const journey = useVisitorJourney(activeSection);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const { isVi } = useLanguage();
+
+  // Achievement toast state
+  const [toast, setToast] = useState<{ title: string; msg: string; key: number } | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
+
+  // Konami Code state
+  const [konamiUnlocked, setKonamiUnlocked] = useState(false);
+  const konamiProgress = useRef<string[]>([]);
+
+  // Konami Code listener
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      konamiProgress.current.push(e.key);
+      if (konamiProgress.current.length > KONAMI.length) {
+        konamiProgress.current.shift();
+      }
+      if (konamiProgress.current.join(',') === KONAMI.join(',')) {
+        setKonamiUnlocked(true);
+        playRetroBeep('coin');
+        spawnPixelBurst(window.innerWidth / 2, window.innerHeight / 2, 20);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // Global sound effect for interactive elements
   useEffect(() => {
@@ -66,6 +103,14 @@ function MainAppContent() {
     setActiveSection(section);
     playRetroBeep('select');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Show achievement toast when navigating to a section
+    if (section !== 'overview' && SECTION_ACHIEVEMENTS[section]) {
+      const [title, msg] = SECTION_ACHIEVEMENTS[section];
+      window.clearTimeout(toastTimer.current);
+      setToast({ title, msg, key: Date.now() });
+      toastTimer.current = window.setTimeout(() => setToast(null), 3700);
+    }
   };
 
   return (
@@ -75,7 +120,7 @@ function MainAppContent() {
         className="fixed inset-0 w-full h-full bg-cover bg-center opacity-45 pointer-events-none z-0 pixelated-render"
         style={{
           backgroundImage: `url('${COSMIC_BG_URL}')`,
-          backgroundAttachment: 'fixed',
+          /* background-attachment:fixed breaks on iOS Safari — use fixed positioning instead */
         }}
       />
 
@@ -305,6 +350,38 @@ function MainAppContent() {
         )}
         <HiddenStar key={activeSection} section={activeSection} journey={journey} />
       </main>
+
+      {/* Achievement Toast */}
+      {toast && (
+        <div key={toast.key} className="achievement-toast" role="status" aria-live="polite">
+          <div className="toast-title">🏆 ACHIEVEMENT UNLOCKED</div>
+          <div style={{ fontWeight: 'bold', marginBottom: 2 }}>{toast.title}</div>
+          <div style={{ color: '#d1c5ad', fontSize: 10 }}>{toast.msg}</div>
+        </div>
+      )}
+
+      {/* Konami Code Easter Egg Overlay */}
+      {konamiUnlocked && (
+        <div
+          className="fixed inset-0 z-[9998] flex items-center justify-center bg-[#0b0717]/90 backdrop-blur-sm"
+          onClick={() => setKonamiUnlocked(false)}
+        >
+          <div className="konami-overlay text-center pixel-box-lg p-8 bg-[#1f1730] max-w-sm mx-4">
+            <div className="text-5xl mb-4">🎮</div>
+            <div className="font-['Space_Grotesk'] text-[#f6c833] text-2xl font-extrabold arcade-title-shadow mb-2">
+              CHEAT CODE ACTIVATED!
+            </div>
+            <div className="text-[#26c281] font-['Space_Mono'] text-xs mb-4 tracking-widest">
+              ↑↑↓↓←→←→BA
+            </div>
+            <div className="text-[#eaddff] text-sm font-['Space_Mono'] leading-relaxed mb-6">
+              Bạn vừa mở khóa bí mật của MY WORLD! 🌟<br />
+              <span className="text-[#45b7d1]">Phương Anh</span> xin chào và cảm ơn bạn đã khám phá!
+            </div>
+            <div className="text-[#a798c4] text-[10px]">[ Nhấn bất kỳ đâu để đóng ]</div>
+          </div>
+        </div>
+      )}
 
       {/* Retro Social Popup Modal */}
       <SocialModal isOpen={isContactModalOpen} onClose={handleCloseContact} />
