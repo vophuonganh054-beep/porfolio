@@ -21,6 +21,7 @@ import { playRetroBeep } from './utils/audioSynth';
 import { spawnPixelBurst } from './utils/fx';
 import { initCursorTrail, destroyCursorTrail } from './utils/cursorTrail';
 import { SaveFileModal, ScrollXPBar, useSaveFile } from './components/LiveFeatures';
+import { SecretRoom } from './components/SecretRoom';
 import { SectionTab } from './types';
 
 // Achievement messages per section
@@ -131,6 +132,9 @@ function MainAppContent() {
 
       {/* Save File Modal — first visit or returning */}
       <SaveFileModal {...saveFile} />
+
+      {/* Secret Room — hidden pixel trigger */}
+      <SecretRoom />
 
       {/* Full-Page Pixel Cosmic Space Background */}
       <div

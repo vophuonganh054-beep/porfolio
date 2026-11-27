@@ -807,3 +807,36 @@
     space-y: 8px !important;
   }
 }
+
+/* ───────────────────────────────────────────
+   SKILL CARD FLIP — Feature 10
+─────────────────────────────────────────── */
+.skill-flip-wrapper {
+  perspective: 600px;
+  aspect-ratio: 1 / 1;
+}
+.skill-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.skill-flip-wrapper.flipped .skill-flip-inner {
+  transform: rotateY(180deg);
+}
+.skill-flip-front,
+.skill-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.skill-flip-back {
+  transform: rotateY(180deg);
+  overflow: hidden;
+}

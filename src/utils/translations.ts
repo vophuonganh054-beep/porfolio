@@ -482,6 +482,10 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
         : 'Strategic timeline planning, logical prioritization, efficient time allocation ensuring projects execute smoothly and meet deadlines.',
       iconName: 'schedule',
       iconColor: 'text-[#f6c833]',
+      combo: [
+        { project: isVi ? 'Dự án nhóm cuối kỳ' : 'Team Final Project', role: isVi ? 'Trưởng nhóm' : 'Project Lead' },
+        { project: isVi ? 'Tổ chức sự kiện lớp' : 'Class Event Org.', role: isVi ? 'Điều phối viên' : 'Coordinator' },
+      ],
     },
     {
       id: 'ai-tech',
@@ -495,6 +499,10 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
         : 'Leveraging cutting-edge AI models for smart analysis, synthesis automation, and drastically amplifying team workflows.',
       iconName: 'smart_toy',
       iconColor: 'text-[#45b7d1]',
+      combo: [
+        { project: isVi ? 'Tối ưu quy trình AI' : 'AI Process Optimization', role: isVi ? 'AI Specialist' : 'AI Specialist' },
+        { project: 'MY WORLD Portfolio', role: isVi ? 'Dev + AI prompt' : 'Dev + AI Prompt' },
+      ],
     },
     {
       id: 'teamwork',
@@ -508,6 +516,10 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
         : 'Active listening, inspiring communication, fostering cohesive teamwork, and agile multitasking across collaborative challenges.',
       iconName: 'groups',
       iconColor: 'text-[#26c281]',
+      combo: [
+        { project: isVi ? 'Dự án nhóm Cocoon TMĐT' : 'Cocoon E-Commerce Group', role: isVi ? 'Thành viên chủ chốt' : 'Core Member' },
+        { project: isVi ? 'Tiểu luận nhóm ALPS' : 'ALPS Group Essay', role: isVi ? 'Viết nội dung' : 'Content Writer' },
+      ],
     },
     {
       id: 'it-basic',
@@ -521,6 +533,10 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
         : 'Strong digital literacy, proficient in office productivity suites, spreadsheet analysis, documents, and agile data management.',
       iconName: 'computer',
       iconColor: 'text-[#d93876]',
+      combo: [
+        { project: isVi ? 'Báo cáo tổng hợp Excel' : 'Excel Data Reports', role: isVi ? 'Phân tích dữ liệu' : 'Data Analyst' },
+        { project: isVi ? 'Slide thuyết trình' : 'Presentation Slides', role: isVi ? 'Designer + Editor' : 'Designer + Editor' },
+      ],
     },
     {
       id: 'speech',
@@ -534,6 +550,10 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
         : 'Articulate storytelling, confident stage presence, engaging presentations that captivate audiences and deliver clear messages.',
       iconName: 'record_voice_over',
       iconColor: 'text-[#f6c833]',
+      combo: [
+        { project: isVi ? 'Thuyết trình chiến dịch ALPS' : 'ALPS Campaign Pitch', role: isVi ? 'Người thuyết trình' : 'Main Presenter' },
+        { project: isVi ? 'Hội thảo nhóm' : 'Group Seminar', role: isVi ? 'MC điều phối' : 'MC & Facilitator' },
+      ],
     },
     {
       id: 'canva',
@@ -548,6 +568,11 @@ export function getBilingualSkillItems(isVi: boolean): SkillItem[] {
       iconName: 'palette',
       iconColor: 'text-[#00c4cc]',
       customType: 'canva',
+      combo: [
+        { project: isVi ? 'Poster sự kiện 20/10 ALPS' : 'ALPS 20/10 Event Poster', role: isVi ? 'Graphic Designer' : 'Graphic Designer' },
+        { project: isVi ? 'Infographic TMĐT Cocoon' : 'Cocoon E-Commerce Info', role: isVi ? 'Visual Designer' : 'Visual Designer' },
+        { project: isVi ? 'Slide deck thuyết trình' : 'Presentation Deck', role: isVi ? 'Layout & Design' : 'Layout & Design' },
+      ],
     },
   ];
 }

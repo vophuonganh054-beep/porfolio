@@ -19,6 +19,7 @@ export interface SkillItem {
   iconName: string;
   iconColor: string;
   customType?: 'canva';
+  combo?: { project: string; role: string }[];  // back-of-card: projects that used this skill
 }
 
 export interface QuestItem {

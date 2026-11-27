@@ -1,4 +1,5 @@
 import React from 'react';
+import { ChibiDiary } from './ChibiDiary';
 import { spawnPixelBurst } from '../utils/fx';
 import { useLanguage } from '../context/LanguageContext';
 import { getBilingualQuestItems, TRANSLATIONS } from '../utils/translations';
@@ -14,6 +15,7 @@ export const QuestLog: React.FC = () => {
 
   return (
     <section className="space-y-6" id="questbook">
+      <ChibiDiary section="questbook" />
       <div className="flex items-center justify-between border-b-[3px] border-[#5a3696] pb-2">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-[#f6c833] text-2xl">menu_book</span>

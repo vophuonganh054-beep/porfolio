@@ -1,4 +1,5 @@
 import { SyntaxiaPlayer } from './SyntaxiaPlayer';
+import { ChibiDiary } from './ChibiDiary';
 import React, { useState } from 'react';
 import { spawnPixelBurst } from '../utils/fx';
 import { useLanguage } from '../context/LanguageContext';
@@ -29,6 +30,7 @@ export const HobbiesZone: React.FC<HobbiesZoneProps> = ({ isActive = true }) => 
 
   return (
     <section className="space-y-6" id="hobbies">
+      <ChibiDiary section="hobbies" />
       {/* Header */}
       <div className="flex items-center justify-between border-b-[3px] border-[#5a3696] pb-2">
         <div className="flex items-center gap-2">

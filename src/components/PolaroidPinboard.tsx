@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { ChibiDiary } from './ChibiDiary';
 import { PolaroidItem } from '../types';
 import { spawnPixelBurst } from '../utils/fx';
 import { fetchPortfolioState, saveServerPhotos, uploadServerPhoto, getStoredAdminToken } from '../utils/portfolioApi';
@@ -328,6 +329,7 @@ export const PolaroidPinboard: React.FC<PolaroidPinboardProps> = ({ onOpenContac
 
   return (
     <section className="space-y-6" id="guestbook">
+      <ChibiDiary section="polaroid" />
       {/* Hidden file input */}
       <input
         type="file"

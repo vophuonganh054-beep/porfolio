@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChibiDiary } from './ChibiDiary';
 import { deliverPigeonEmail } from '../utils/pigeonDelivery';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { spawnPixelBurst } from '../utils/fx';
@@ -61,6 +62,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenModal }) =
 
   return (
     <section className="contact-window bg-[#1f1730]/95 border-[4px] border-[#5a3696] p-4 sm:p-6 md:p-8 pixel-box relative overflow-hidden backdrop-blur-md">
+      <ChibiDiary section="contact" />
       {/* Decorative Arcade Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b-[3px] border-dashed border-[#5a3696] gap-4">
         <div>
